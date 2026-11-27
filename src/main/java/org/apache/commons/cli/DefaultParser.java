@@ -642,11 +642,15 @@ public class DefaultParser implements CommandLineParser {
      * @since 1.10.0
      */
     protected void handleUnknownToken(final String token) throws ParseException {
-        if (token.startsWith(OptionFormatter.DEFAULT_OPT_PREFIX) && token.length() > 1 && nonOptionAction == NonOptionAction.THROW) {
+        final boolean startsWithDash = token.startsWith(OptionFormatter.DEFAULT_OPT_PREFIX);
+        final boolean isLoneDash = token.equals(OptionFormatter.DEFAULT_OPT_PREFIX);
+        final boolean hasMultipleChars = token.length() > 1;
+        final boolean looksLikeOption = startsWithDash && hasMultipleChars;
+        if (looksLikeOption && nonOptionAction == NonOptionAction.THROW) {
             throw new UnrecognizedOptionException("Unrecognized option: " + token, token);
         }
-        if (!token.startsWith(OptionFormatter.DEFAULT_OPT_PREFIX) || token.equals(OptionFormatter.DEFAULT_OPT_PREFIX)
-                || token.length() > 1 && nonOptionAction != NonOptionAction.IGNORE) {
+        final boolean keepAsArgument = !startsWithDash || isLoneDash || hasMultipleChars && nonOptionAction != NonOptionAction.IGNORE;
+        if (keepAsArgument) {
             addArg(token);
         }
         if (nonOptionAction == NonOptionAction.STOP) {

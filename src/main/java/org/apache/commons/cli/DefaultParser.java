@@ -343,17 +343,17 @@ public class DefaultParser implements CommandLineParser {
      * @param token The command line token to test.
      */
     private String getLongPrefix(final String token) {
-        final String t = Util.stripLeadingHyphens(token);
+        final String strippedToken = Util.stripLeadingHyphens(token);
         int i;
-        String opt = null;
-        for (i = t.length() - 2; i > 1; i--) {
-            final String prefix = t.substring(0, i);
+        String matchedLongOption = null;
+        for (i = strippedToken.length() - 2; i > 1; i--) {
+            final String prefix = strippedToken.substring(0, i);
             if (options.hasLongOption(prefix)) {
-                opt = prefix;
+                matchedLongOption = prefix;
                 break;
             }
         }
-        return opt;
+        return matchedLongOption;
     }
 
     /**

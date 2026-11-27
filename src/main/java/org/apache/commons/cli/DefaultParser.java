@@ -606,7 +606,7 @@ public class DefaultParser implements CommandLineParser {
                 addArg(token);
             } else if (OptionFormatter.DEFAULT_LONG_OPT_PREFIX.equals(token)) {
                 skipParsing = true;
-            } else if (currentOption != null && currentOption.acceptsArg() && isArgument(token)) {
+            } else if (isValueForCurrentOption(token)) {
                 currentOption.processValue(stripLeadingAndTrailingQuotesDefaultOn(token));
             } else if (token.startsWith(OptionFormatter.DEFAULT_LONG_OPT_PREFIX)) {
                 handleLongOption(token);
@@ -619,6 +619,18 @@ public class DefaultParser implements CommandLineParser {
                 currentOption = null;
             }
         }
+    }
+
+    /**
+     * Tests whether the token is a value for the current option: an option is waiting
+     * for its argument, it accepts one, and the token is an argument rather than an option.
+     *
+     * @param token the command line token to test.
+     * @return true if the token should be processed as the current option's value.
+     */
+
+    private boolean isValueForCurrentOption(String token) {
+        return currentOption != null && currentOption.acceptsArg() && isArgument(token);
     }
 
     /**

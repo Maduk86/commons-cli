@@ -638,7 +638,7 @@ public class DefaultParser implements CommandLineParser {
      * @return true if the token should be processed as the current option's value.
      */
 
-    private boolean isValueForCurrentOption(String token) {
+    private boolean isValueForCurrentOption(final String token) {
         return currentOption != null && currentOption.acceptsArg() && isArgument(token);
     }
 

@@ -615,9 +615,18 @@ public class DefaultParser implements CommandLineParser {
             } else {
                 handleUnknownToken(token);
             }
-            if (currentOption != null && !currentOption.acceptsArg()) {
-                currentOption = null;
-            }
+            releaseCurrentOptionIfComplete();
+        }
+    }
+
+    /**
+     * Releases the current option once it cannot accept any more values, so that the
+     * next token is not treated as one of its arguments.
+     */
+
+    private void releaseCurrentOptionIfComplete() {
+        if (currentOption != null && !currentOption.acceptsArg()) {
+            currentOption = null;
         }
     }
 
